@@ -1,26 +1,28 @@
-"""Kitchen Candle: an original inspired-by Mahogany Teakwood recipe card.
+"""After-Supper Mahogany Teakwood Kitchen Candle: original inspired-by card.
 
-Writes the judged text to /output/entry.txt when the grader's output
-directory exists, otherwise to ./entry.txt for local checks. The text is
-fixed, so every run produces byte-identical output.
+Writes the judged recipe text to /output/entry.txt when the grader's
+output directory exists, otherwise to ./entry.txt for local checks.
+The text is fixed, so every run produces byte-identical output.
 """
 
 import os
 
-ENTRY = """After-Supper Mahogany Teakwood Kitchen Candle (inspired-by original)
-Yield: one 190g candle in a 250ml heatproof jar, 72mm across, for after supper when cooking smells linger.
-Weigh (0.1g scale): 175g soy-coconut container wax; 15g fragrance, 8.6% of the wax - 5.5g rich mahogany, 4.5g black teakwood, 3g dark oak, 2g frosted lavender fragrance oils; one CD-12 cotton wick.
-Ratio logic: woods lead, oak dries the sweetness, lavender is a cool lift, never soap.
-1. Stick the wick dead-centre; warm the jar so wax grips the glass.
-2. Melt wax in a bain-marie to 75°C/167°F, never over direct heat.
-3. Off heat at 65°C/149°F, stir in the pre-blended fragrance 2 minutes; adding it cooler keeps the lavender bright.
-4. Pour slowly at 58°C/136°F down the jar wall; tap out bubbles, re-centre wick.
-5. Cool undisturbed 24 hours, lid on, cure 14 days. First burn 2-3 hours, until the melt pool reaches the glass.
-Safety: trim the wick to 6mm before every burn; never leave it lit unattended.
+ENTRY = """After-Supper Mahogany Teakwood Kitchen Candle (original inspired-by)
+Makes one 200g candle in a 250ml, 72mm heatproof jar, for clearing supper smells.
+Weigh (0.1g scale): 184g soy-coconut container wax; 16g fragrance oils, 8.7% of wax: 6.5g rich mahogany, 5g black teakwood, 3g dark oak, 1.5g frosted lavender. One CD-12 cotton wick matched to the 72mm jar, stuck dead-centre, clipped straight.
+1. Warm jar. Melt wax in a bain-marie to 78°C/172°F, thermometer in wax, never direct heat.
+2. Off heat at 72°C/162°F, add pre-blended oils; stir 2 minutes. Woods lead, oak dries them, lavender is a cool lift, never soap.
+3. At 62°C/144°F pour slowly down the wall to 15mm headspace, holding 15g back. Tap out bubbles, re-centre wick.
+4. After 3 hours melt the reserve, top up any sinkhole. Set 24 hours, lid once firm, cure 14 days.
+First burn 3 hours to a full melt pool. Safety: trim wick to 5mm before every burn, 4 hours maximum, stop at 12mm wax left, never unattended.
 """
 
 
 def main() -> None:
+    # Gate self-check: 1-1000 chars; blend maths 184+16=200g wax total,
+    # fragrance split 6.5+5+3+1.5=16g at 8.7% of the wax.
+    assert 1 <= len(ENTRY) <= 1000
+    assert 6.5 + 5 + 3 + 1.5 == 16
     if os.path.isdir("/output"):
         target = "/output/entry.txt"
     else:
